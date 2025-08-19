@@ -26,12 +26,7 @@ public class ExamApplication {
 	public static void main(String[] args) {
 		SpringApplication.run(ExamApplication.class, args);
 	}
-/*
-	@GetMapping
-	public String test () {
-		return "test";
-	}
-*/
+
 	@GetMapping("/{acctNumber}")
 	public List<Transaction> getTransactions (@PathVariable String acctNumber) {
 		return transactions.stream()
@@ -86,31 +81,3 @@ class Transaction {
 		return currentDate;
 	}
 }
-
-/*
-Create a Spring Boot App  REST- Bank Transaction Analyzer API.
-
-		- Create a TransactionAnalyzer class that processes a list of bank transactions. Each Transaction has details such as account number, transaction type(credit or debit), amount, and date. The API should be  able to query and analyze transactions.
-
-		1. As a user, I should be able to save a transaction, given the above details.
-
-   2. As a user, I should be able to get all the transactions, given a specific account number.
-
-   3. As a user, I should be able to get the total debits/credits amount, given a specific account number and transaction type.
-
-   4. As a user, I should be able to get the largest transaction, given a specific account number.
-
-		List<Transaction> transactions = Arrays.asList(
-
-		new Transaction("300", "credit", 500, LocalDate.of(2024, 10, 1)),
-
-		new Transaction("150", "debit", 100, LocalDate.of(2024, 10, 5)),
-
-		new Transaction("456", "credit", 200, LocalDate.of(2024, 10, 10)),
-
-		new Transaction("123", "credit", 300, LocalDate.of(2024, 10, 15)),
-
-		new Transaction("456", "debit", 50, LocalDate.of(2024, 10, 20))
-
-);
- */
